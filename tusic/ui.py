@@ -12,6 +12,7 @@ from .exercises import EXERCISES, ExerciseSession
 from .learning_ui import LearningScreens
 from .music import load_instruments, note_name, note_names
 from .practice import PracticeSession
+from .reference_ui import ReferenceTab
 from .storage import (ScoreStore, Settings, SettingsStore, default_scores_directory,
                       ensure_writable_directory)
 
@@ -60,16 +61,31 @@ class TusicApp(LearningScreens, tk.Tk):
         self.notebook.grid(row=1, column=0, sticky="nsew", padx=16, pady=(0, 16))
         self.exercise_tab = ttk.Frame(self.notebook, padding=18)
         self.settings_tab = ttk.Frame(self.notebook, padding=18)
+        self.reference_tab = ReferenceTab(self.notebook, self.instruments, self.settings.spelling)
         self.notebook.add(self.exercise_tab, text="  Exercises  ")
+        self.notebook.add(self.reference_tab, text="  Reference  ")
         self.notebook.add(self.settings_tab, text="  Settings  ")
         self.exercise_tab.columnconfigure(0, weight=1)
         self.exercise_tab.rowconfigure(0, weight=1)
         self.build_settings()
         self.show_exercises()
+        self.notebook.bind("<<NotebookTabChanged>>", self.on_tab_changed)
         self.bind("<Return>", self.on_enter)
         self.bind("<KP_Enter>", self.on_enter)
         if warnings:
             self.after(100, lambda: messagebox.showwarning("Startup information", "\n\n".join(warnings), parent=self))
+
+    def on_tab_changed(self, _event=None) -> None:
+        if self.notebook.select() == str(self.exercise_tab):
+            return
+        was_playing = getattr(self, "playback_timer", None) is not None
+        self.stop_media()
+        if self.view == "quiz" and isinstance(self.session, ExerciseSession) and not self.session.answered_current:
+            if self.session.exercise_id == "singing":
+                self.stop_listening()
+                self.draw_pitch_meter(None)
+            elif self.session.exercise_id == "ear_training" and was_playing:
+                self.audio_label.configure(text="Playback stopped. Play the tones again before answering.")
 
     def new_screen(self, view: str) -> ttk.Frame:
         self.stop_media()

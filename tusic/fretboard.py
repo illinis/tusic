@@ -2,10 +2,13 @@
 
 import tkinter as tk
 
-from .music import Instrument, Position
+from .music import Instrument, Position, note_name
 
 
 class Fretboard(tk.Canvas):
+    minimum_width = 300
+    minimum_height = 170
+
     def __init__(self, parent, instrument: Instrument, **kwargs):
         super().__init__(parent, background="white", highlightthickness=1,
                          highlightbackground="#b8b8b8", height=260, **kwargs)
@@ -23,7 +26,8 @@ class Fretboard(tk.Canvas):
 
     def redraw(self) -> None:
         self.delete("all")
-        width, height = max(self.winfo_width(), 300), max(self.winfo_height(), 170)
+        width = max(self.winfo_width(), self.minimum_width)
+        height = max(self.winfo_height(), self.minimum_height)
         instrument = self.instrument
         left, right, top, bottom = 128, width - 30, 42, height - 48
         step = (right - left) / instrument.fret_count
@@ -134,3 +138,45 @@ class SelectionFretboard(Fretboard):
     def show_feedback(self, expected):
         self.expected = expected
         self.redraw()
+
+
+class ReferenceFretboard(Fretboard):
+    """Read-only note map, with enough scrollable space for custom instruments."""
+
+    def __init__(self, parent, instrument, spelling="sharps"):
+        self.spelling = spelling
+        self.scale_labels = {}
+        self.tonic = None
+        self.minimum_width = 158 + 48 * instrument.fret_count
+        self.minimum_height = max(230, 90 + 26 * (instrument.string_count - 1))
+        super().__init__(parent, instrument)
+
+    def set_reference(self, instrument, spelling, scale_labels=None, tonic=None):
+        self.instrument, self.spelling = instrument, spelling
+        self.scale_labels, self.tonic = scale_labels or {}, tonic
+        self.minimum_width = 158 + 48 * instrument.fret_count
+        self.minimum_height = max(230, 90 + 26 * (instrument.string_count - 1))
+        self.redraw()
+        self.xview_moveto(0)
+        self.yview_moveto(0)
+
+    def redraw(self):
+        super().redraw()
+        self.configure(scrollregion=(0, 0, max(self.winfo_width(), self.minimum_width),
+                                     max(self.winfo_height(), self.minimum_height)))
+        radius = min(17, self.cell_size[0] * 0.42, self.cell_size[1] * 0.42)
+        for position, (x, y) in self.centres.items():
+            pitch = self.instrument.pitch_at(position)
+            label = self.scale_labels.get(pitch, note_name(pitch, self.spelling))
+            fill, foreground = "white", "#222222"
+            if self.scale_labels:
+                if pitch == self.tonic:
+                    fill, foreground = "#245cb3", "white"
+                elif pitch in self.scale_labels:
+                    fill = "#dceedd"
+                else:
+                    foreground = "#888888"
+            self.create_oval(x-radius, y-radius, x+radius, y+radius,
+                             fill=fill, outline="#b8b8b8")
+            self.create_text(x, y, text=label, fill=foreground, font=("TkDefaultFont", 9, "bold"),
+                             tags=("reference-note", f"note-{position.string_number}-{position.fret}"))

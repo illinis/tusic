@@ -6,7 +6,7 @@ scores stay on your computer. Includes guitar, violin, and Brazilian cavaquinho.
 ## Run the app
 
 **Windows:** open the downloaded `Tusic.exe`. If you have the local build,
-double-click `Start Tusic.bat` or `dist/v0.3.1/Tusic.exe`. The executable includes
+double-click `Start Tusic.bat` or `dist/v0.4.0/Tusic.exe`. The executable includes
 its dependencies; it is not stored in Git.
 
 **From source:** use Python 3.10+ with Tkinter and install the dependencies once.
@@ -50,6 +50,18 @@ For singing, use headphones and a quiet room. The default goal is to stay within
 ±35 cents for 0.8 seconds (100 cents is one semitone), within a ten-second attempt.
 You can adjust the tolerance and hold duration. The microphone opens only when
 you start listening; no microphone recordings are saved or transmitted.
+
+## Reference
+
+Open **Reference → Fretboards** to see every note on guitar, violin, cavaquinho,
+or a custom instrument. Choose sharp/flat labels, or enable **Highlight a scale**
+and select a key and scale. Blue marks the tonic; green marks the other scale notes.
+
+**Reference → Theory guide** explains notes, fretboards, intervals, scales,
+degrees, triads, ear training, and singing, with examples matching the exercises.
+You can consult it during a match without losing your question or answers.
+Switching away from Exercises stops audio; return and replay or start listening
+again when ready. Everything in Reference works offline.
 
 ## Scores and settings
 

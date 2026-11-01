@@ -10,7 +10,7 @@ network connection is needed to practice.
 ## Start practicing
 
 **Windows:** double-click `Tusic.exe` in the Windows download. In this project,
-the latest executable is in `dist/v0.3.1/Tusic.exe`; `Start Tusic.bat` also launches it.
+the latest executable is in `dist/v0.4.0/Tusic.exe`; `Start Tusic.bat` also launches it.
 The executable includes Python, Tkinter, NumPy, and PortAudio audio support.
 If an older version is already running, finish your match and close it before
 opening the updated app. Both versions use the same settings and score folder.
@@ -145,6 +145,23 @@ apps if necessary. On Linux, make sure PortAudio and your normal audio service
 are installed and working. The non-audio exercises remain usable without an
 audio device.
 
+## In-app reference tab
+
+**Reference → Fretboards** displays a complete note map for every loaded instrument,
+including custom definitions. Sharps/Flats changes the chromatic labels. With
+**Highlight a scale** enabled, its notes use the same spelling and scale rules as
+the exercises. Blue indicates the tonic; green indicates other scale notes.
+Horizontal and vertical scrollbars keep longer or larger instruments readable.
+
+**Reference → Theory guide** contains eight offline topics: notes and pitch,
+reading fretboards, intervals, scales, scale degrees, triads and harmony,
+ear training, and singing in tune. Examples of intervals, scales, and chords
+are generated using the exercise engine's musical rules.
+
+Reference stays available during a match and does not submit answers or alter
+scores. Opening it stops microphone capture and cancels any playing reference
+tones. Return to Exercises and explicitly restart listening or playback.
+
 ## Settings and local storage
 
 The score directory is created automatically. Defaults:
@@ -259,7 +276,7 @@ python -m pip install -r requirements-build.txt
 python tools/build.py
 ```
 
-The output is `dist/v0.3.1/Tusic.exe` on Windows and `dist/v0.3.1/Tusic` on Linux. PyInstaller
+The output is `dist/v0.4.0/Tusic.exe` on Windows and `dist/v0.4.0/Tusic` on Linux. PyInstaller
 builds for the operating system it runs on; the Windows build is not a Linux
 binary. Runtime dependencies are NumPy and sounddevice (using PortAudio), plus
 the standard library. PyInstaller is only a build dependency.
@@ -268,7 +285,8 @@ Code organization: `music.py` handles notes/instruments, `theory.py` handles
 spelled theory rules, `practice.py` and `exercises.py` manage quizzes,
 `storage.py` handles local records, `fretboard.py` draws the instrument,
 `audio.py` handles synthesis/devices, `pitch.py` detects pitch, and `ui.py` /
-`learning_ui.py` contain the screens.
+`learning_ui.py` contain the exercise screens. `reference.py` and `reference_ui.py`
+provide the offline handbook and fretboard explorer.
 
 Audio implementation references: [sounddevice API](https://python-sounddevice.readthedocs.io/en/latest/api/streams.html)
 and [YIN algorithm](https://labrosa.ee.columbia.edu/doc/yin.html).
