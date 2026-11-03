@@ -110,8 +110,8 @@ class TusicApp(LearningScreens, tk.Tk):
         for row, (identifier, name, description) in enumerate(entries):
             command = self.show_setup if identifier == "fretboard_notes" else lambda key=identifier: self.show_learning_setup(key)
             state = "disabled" if identifier in ("fretboard_notes", "scale_mapping") and not self.instruments else "normal"
-            ttk.Button(catalogue, text=name, command=command, width=28, state=state).grid(row=row, column=0, sticky="w", padx=(0, 16), pady=9)
-            ttk.Label(catalogue, text=description, wraplength=530).grid(row=row, column=1, sticky="w", pady=9)
+            ttk.Button(catalogue, text=name, command=command, width=28, state=state).grid(row=row, column=0, sticky="w", padx=(0, 16), pady=7)
+            ttk.Label(catalogue, text=description, wraplength=530).grid(row=row, column=1, sticky="w", pady=7)
         if not self.instruments:
             ttk.Label(frame, text="No valid instruments were found. Check the instrument definitions.").grid(row=2, sticky="w", pady=16)
         ttk.Label(frame, text="All exercises work offline. Scores stay on this computer; change the folder in Settings.",
@@ -448,7 +448,7 @@ class TusicApp(LearningScreens, tk.Tk):
             if self.session.answered_current:
                 self.next_question()
             elif isinstance(self.session, ExerciseSession):
-                if self.session.current.kind in ("notes", "chord", "positions"):
+                if self.session.current.kind in ("notes", "chord", "positions", "staff"):
                     self.submit_learning_answer()
             else:
                 self.submit_answer(self.answer_var.get())

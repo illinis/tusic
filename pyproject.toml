@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tusic"
-version = "0.4.0"
+version = "0.5.0"
 description = "A simple, offline music practice app for Windows and Linux"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26,<3", "sounddevice>=0.5.4,<0.6"]
@@ -16,4 +16,4 @@ tusic = "tusic.app:main"
 include = ["tusic*"]
 
 [tool.setuptools.package-data]
-tusic = ["instruments/*.json"]
+tusic = ["instruments/*.json", "assets/notation/*.png", "assets/notation/*.json", "assets/notation/*.txt"]

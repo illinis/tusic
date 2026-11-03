@@ -1,4 +1,4 @@
-"""Screens for theory, scale mapping, ear training and offline singing practice."""
+"""Screens for notation, theory, scale mapping and offline audio practice."""
 
 import time
 import tkinter as tk
@@ -6,6 +6,8 @@ from tkinter import messagebox, ttk
 
 from .exercises import EXERCISES, ExerciseSession
 from .fretboard import SelectionFretboard
+from .staff import CLEFS, KEY_COUNTS, LEVELS, OCTAVE_MODES
+from .staff_view import StaffCanvas
 from .theory import KEYS, SCALES, midi_name, pitch_class
 
 
@@ -70,16 +72,29 @@ class LearningScreens:
             widget.grid(row=row, column=1, sticky="w")
             return widget
 
-        field("count", "Number of questions", 5 if exercise_id == "scale_mapping" else 10, limits=(1, 500, 1))
-        if exercise_id != "singing":
+        field("count", "Number of excerpts" if exercise_id == "sheet_reading" else "Number of questions",
+              5 if exercise_id == "scale_mapping" else 10, limits=(1, 500, 1))
+        if exercise_id not in ("singing", "sheet_reading"):
             field("key", "Key / root note", "Random", ("Random", *KEYS))
-        if exercise_id not in ("intervals", "singing"):
+        if exercise_id not in ("intervals", "singing", "sheet_reading"):
             scales = tuple(SCALES) if exercise_id in ("scales", "scale_mapping") else ("Major", "Natural minor")
             field("scale", "Scale", "Major", scales)
         if exercise_id in ("intervals", "scale_degrees"):
             field("mode", "Question mode", "Mixed", ("Mixed", "Identify", "Build"))
         if exercise_id == "intervals":
             field("difficulty", "Interval set", "Basic", ("Basic", "All"))
+        if exercise_id == "sheet_reading":
+            field("notes_per_excerpt", "Notes per excerpt", 4, limits=(1, 4, 1))
+            field("clef", "Clef", "Treble", (*CLEFS, "Mixed"))
+            level = field("sheet_level", "Level", "Staff notes", LEVELS)
+            key = field("key", "Major key signature", "Random", ("Random", *KEY_COUNTS))
+            field("octave_mode", "Answers", "Names only", OCTAVE_MODES)
+
+            def update_key(_event=None):
+                key.configure(state="readonly" if self.learning_vars["sheet_level"].get() == "Key signatures" else "disabled")
+
+            level.bind("<<ComboboxSelected>>", update_key)
+            update_key()
         if exercise_id == "scale_mapping":
             names = [item.name for item in self.instruments]
             field("instrument", "Instrument", next((item.name for item in self.instruments if item.id == "guitar_standard"), names[0]), names)
@@ -113,6 +128,10 @@ class LearningScreens:
             hint = "Listen to a tonic chord, the tonic alone, then a target note. Choose the final note's scale degree."
         elif exercise_id == "scale_mapping":
             hint = "Click all scale notes in the selected region. A question is correct only when the whole selection is correct."
+        elif exercise_id == "sheet_reading":
+            hint = ("Read 1–4 notes from left to right. All are quarter notes; this exercise grades pitches only.\n"
+                    "Start with Staff notes, then add ledger lines, accidentals, or major key signatures.\n"
+                    "Names only: E F# G. Names and octaves: E4 F#4 G4. One point requires the whole excerpt to be correct.")
         else:
             hint = "Written answers use exact musical spelling. Enter notes separated by spaces; sharps and flats are not interchangeable here."
         ttk.Label(frame, text=audio_error or hint, wraplength=790, foreground="#a52f29" if audio_error else "").grid(row=3, sticky="w", pady=(16, 14))
@@ -124,7 +143,9 @@ class LearningScreens:
     def start_learning_match(self):
         values = {key: variable.get() for key, variable in self.learning_vars.items()}
         try:
-            options = {key: values[key] for key in ("key", "scale", "mode", "difficulty") if key in values}
+            options = {key: values[key] for key in ("key", "scale", "mode", "difficulty", "clef", "sheet_level", "octave_mode") if key in values}
+            if self.learning_id == "sheet_reading":
+                options["notes_per_excerpt"] = int(values["notes_per_excerpt"])
             instrument = None
             if self.learning_id == "scale_mapping":
                 instrument = next(item for item in self.instruments if item.name == values["instrument"])
@@ -187,6 +208,19 @@ class LearningScreens:
             self.check_button = ttk.Button(content, text="Check selection", command=self.submit_learning_answer)
             self.check_button.grid(row=3, sticky="w", pady=10)
             self.response_controls.append(self.check_button)
+        elif question.kind == "staff":
+            self.staff = StaffCanvas(content, question.context["notation"])
+            self.staff.grid(row=0, sticky="ew", pady=(0, 8))
+            include_octaves = question.context["octave_mode"] == "Names and octaves"
+            hint = ("Include octaves, e.g. C4 F#4 Bb4. Use the written spelling." if include_octaves else
+                    "Enter names without octaves, e.g. C F# Bb. Use the written spelling.")
+            ttk.Label(content, text=hint + " All notes are quarter notes.", wraplength=730).grid(row=1, sticky="w", pady=(0, 6))
+            self.answer_entry = ttk.Entry(content, textvariable=self.answer_var, width=55)
+            self.answer_entry.grid(row=2, sticky="w")
+            self.check_button = ttk.Button(content, text="Check excerpt", command=self.submit_learning_answer)
+            self.check_button.grid(row=3, sticky="w", pady=8)
+            self.response_controls.extend((self.answer_entry, self.check_button))
+            self.answer_entry.focus_set()
         elif question.kind == "voice":
             self.build_voice_controls(content)
         else:
@@ -243,7 +277,7 @@ class LearningScreens:
                 value = self.board.selected
             elif question.kind == "chord":
                 value = (self.answer_var.get(), self.quality_var.get())
-            elif question.kind == "notes":
+            elif question.kind in ("notes", "staff"):
                 value = self.answer_var.get() if value is None else value
             elif question.kind == "voice":
                 return
@@ -264,9 +298,13 @@ class LearningScreens:
         self.skip_button.configure(state="disabled")
         if self.session.current.kind == "positions":
             self.board.show_feedback(self.session.current.expected)
+        if self.session.current.kind == "staff":
+            self.staff.reveal(answer.get("note_results", [False] * len(self.session.current.expected)))
         if self.session.current.kind == "voice":
             self.voice_status.configure(text="Microphone off. " + answer["answer"])
         prefix = "Correct. " if answer["correct"] else "Incorrect. "
+        if "correct_notes" in answer:
+            prefix += f"{answer['correct_notes']}/{answer['total_notes']} notes. "
         self.feedback_label.configure(text=prefix + self.session.current.explanation,
                                       foreground="#24653b" if answer["correct"] else "#a52f29")
         self.update_progress()
@@ -454,3 +492,19 @@ class LearningScreens:
         ttk.Button(actions, text="New match", command=lambda: self.show_learning_setup(session.exercise_id)).pack(side="left", padx=(0, 8))
         ttk.Button(actions, text="Exercises", command=self.show_exercises).pack(side="left", padx=(0, 8))
         ttk.Button(actions, text="Open score folder", command=lambda: self.open_folder(self.saved_path.parent)).pack(side="left")
+        if session.exercise_id == "sheet_reading" and session.answers:
+            def review_excerpt():
+                index = int(table.selection()[0]) if table.selection() else 0
+                question, answer = session.questions[index], session.answers[index]
+                window = tk.Toplevel(self)
+                window.title(f"Sheet reading — excerpt {index + 1}")
+                window.transient(self)
+                window.geometry("820x320")
+                window.minsize(720, 300)
+                staff = StaffCanvas(window, question.context["notation"])
+                staff.pack(fill="x", padx=12, pady=12)
+                staff.reveal(answer.get("note_results", [False] * len(question.expected)))
+                ttk.Label(window, text=f"Your answer: {answer['answer']}\n{question.explanation}", wraplength=760).pack(anchor="w", padx=12)
+                ttk.Button(window, text="Close", command=window.destroy).pack(anchor="e", padx=12, pady=8)
+
+            ttk.Button(actions, text="Review selected excerpt", command=review_excerpt).pack(side="left", padx=(8, 0))

@@ -26,6 +26,32 @@ def _chord_table(root, kind):
 
 
 TOPICS = {
+    "Reading sheet music": (
+        "Read pitches from left to right. The five staff lines and four spaces each represent a letter name. "
+        "Moving to the next line or space moves one letter (A–B–C–D–E–F–G), not necessarily one semitone.\n\n"
+        "The clef fixes those letters and octaves. From bottom to top:\n"
+        "Treble lines: E4 G4 B4 D5 F5; spaces: F4 A4 C5 E5.\n"
+        "Bass lines: G2 B2 D3 F3 A3; spaces: A2 C3 E3 G3.\n"
+        "Alto lines: F3 A3 C4 E4 G4; spaces: G3 B3 D4 F4.\n\n"
+        "The treble clef curls around G4 on the second line. Bass-clef dots surround F3 on the fourth line. "
+        "The center of the alto C clef points to middle C (C4) on the third line. "
+        "The labeled example below shows the five treble-clef line notes.\n\n"
+        "Ledger lines extend the staff. In treble clef, middle C lies on the first ledger line below; "
+        "in bass clef, it lies on the first ledger line above. Keep counting letters through the spaces.\n\n"
+        "A sharp, flat or natural sign immediately before a note changes that written note. "
+        "Within this exercise's measure fragment, the change carries to the same letter AND octave until the barline. "
+        "A natural cancels a prior sharp or flat. Each new excerpt starts fresh.\n\n"
+        "A key signature appears after the clef and applies to its letters in every octave. "
+        "Sharps are added in the order F C G D A E B; flats in B E A D G C F. "
+        "For example, G major has F#, and Bb major has Bb and Eb. The Key signatures level uses major keys.\n\n"
+        "Practice: choose Sheet reading and 1–4 notes per excerpt. Begin with Staff notes; then try Ledger lines, "
+        "Accidentals, or Key signatures. Use Mixed to vary the clef. Names only accepts E F# G; "
+        "Names and octaves requires E4 F#4 G4. Match the written spelling, not an enharmonic alternative. "
+        "These are written pitches; no instrument transposition is applied.\n\n"
+        "All displayed notes are quarter notes (a filled head and stem). This exercise grades pitches, not rhythm, "
+        "rests or timing. One point requires the entire excerpt to be correct. After answering, labels reveal "
+        "every pitch and mark correct notes green and incorrect notes red. The results screen can reopen each excerpt."
+    ),
     "Notes and pitch": (
         "A note name identifies a pitch. The seven natural names are A, B, C, D, E, F and G. "
         "In the equal-tempered system used here, an octave contains 12 semitones:\n\n"
@@ -37,8 +63,8 @@ TOPICS = {
         "C# and Db sound the same here, but their spelling describes different musical roles. "
         "For example, G major uses F#, not Gb: each letter appears once in a seven-note scale.\n\n"
         "An octave repeats a note name at twice the frequency. C4 is middle C; the octave number changes at C. "
-        "A3 is 220 Hz and A4 is 440 Hz. Written theory exercises ask for names without octave numbers; "
-        "singing targets include the octave.\n\n"
+        "A3 is 220 Hz and A4 is 440 Hz. Most written theory exercises ask for names without octave numbers. "
+        "Sheet reading can also grade octaves; singing targets always include the octave.\n\n"
         "Practice: Fretboard notes accepts equivalent sharp/flat names. Intervals, Build scales, "
         "Scale degrees and Chords from scales require the correct spelling."
     ),

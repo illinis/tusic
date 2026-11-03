@@ -1,14 +1,16 @@
-"""Question generators and scoring for the seven additional exercise types."""
+"""Question generators and scoring for theory, notation and audio exercises."""
 
 from dataclasses import dataclass, field
 import random
 
 from .music import Instrument, Position
 from .practice import Session
+from .staff import CLEFS, LEVELS, OCTAVE_MODES, generate_excerpt, parse_staff_answer
 from .theory import (BASIC_INTERVALS, INTERVALS, KEYS, SCALES, frequency, midi_name,
                      note_midi, parse_notes, pitch_class, scale_notes, spelled_above, triad)
 
 EXERCISES = {
+    "sheet_reading": ("Sheet reading", "Read the notes in short excerpts of staff notation."),
     "intervals": ("Intervals", "Identify intervals and build notes at a given distance."),
     "scales": ("Build scales", "Write the notes of major, minor, and pentatonic scales."),
     "scale_degrees": ("Scale degrees", "Find a note's degree or name the note at a requested degree."),
@@ -37,11 +39,16 @@ class Question:
             return midi_name(self.expected)
         if self.kind == "chord":
             return f"{' '.join(self.expected[0])} ({self.expected[1]})"
-        if self.kind == "notes":
+        if self.kind in ("notes", "staff"):
             return " ".join(self.expected)
         return str(self.expected)
 
     def evaluate(self, value) -> tuple[bool, str]:
+        if self.kind == "staff":
+            entered = parse_staff_answer(value, self.context["octave_mode"])
+            if len(entered) != len(self.expected):
+                raise ValueError(f"Enter all {len(self.expected)} notes from left to right, separated by spaces.")
+            return entered == self.expected, " ".join(entered)
         if self.kind == "positions":
             selected = frozenset(value)
             return selected == self.expected, f"{len(selected)} positions selected"
@@ -76,6 +83,8 @@ class ExerciseSession(Session):
         self.options = {"key": "Random", "scale": "Major", "mode": "Mixed", "difficulty": "Basic",
                         "first": 0, "last": 5, "low_midi": 48, "high_midi": 72,
                         "tolerance": 35, "hold_seconds": 0.8, "attempt_seconds": 10,
+                        "clef": "Treble", "sheet_level": "Staff notes", "notes_per_excerpt": 4,
+                        "octave_mode": "Names only",
                         **(options or {})}
         if self.options["key"] != "Random" and self.options["key"] not in KEYS:
             raise ValueError("Choose a listed key.")
@@ -85,6 +94,13 @@ class ExerciseSession(Session):
             raise ValueError("This exercise uses major or natural minor scales.")
         if self.options["mode"] not in ("Mixed", "Identify", "Build") or self.options["difficulty"] not in ("Basic", "All"):
             raise ValueError("Choose a listed mode and difficulty.")
+        if exercise_id == "sheet_reading":
+            if self.options["clef"] not in (*CLEFS, "Mixed") or self.options["sheet_level"] not in LEVELS:
+                raise ValueError("Choose a listed clef and sheet-reading level.")
+            if type(self.options["notes_per_excerpt"]) is not int or not 1 <= self.options["notes_per_excerpt"] <= 4:
+                raise ValueError("Choose 1–4 notes per excerpt.")
+            if self.options["octave_mode"] not in OCTAVE_MODES:
+                raise ValueError("Choose whether to include octave numbers.")
         if exercise_id == "scale_mapping":
             if instrument is None:
                 raise ValueError("Select an instrument.")
@@ -115,6 +131,19 @@ class ExerciseSession(Session):
         return EXERCISES[self.exercise_id][0]
 
     def generate(self, rng: random.Random) -> Question:
+        if self.exercise_id == "sheet_reading":
+            excerpt = generate_excerpt(rng, self.options["clef"], self.options["sheet_level"],
+                                       self.options["notes_per_excerpt"], self.options["key"])
+            include_octaves = self.options["octave_mode"] == "Names and octaves"
+            expected = tuple(note["written_pitch"] if include_octaves else note["name"] for note in excerpt["notes"])
+            explanation = f"Notes: {' – '.join(note['written_pitch'] for note in excerpt['notes'])}."
+            if self.options["sheet_level"] == "Key signatures":
+                explanation += f" {excerpt['key']} major: {' '.join(scale_notes(excerpt['key'], 'Major'))}."
+            elif self.options["sheet_level"] == "Accidentals":
+                explanation += " Accidentals carry to the same note and octave until the barline."
+            return Question(f"Read this {excerpt['clef'].lower()}-clef excerpt from left to right.", "staff", expected,
+                            explanation, context={"notation": excerpt, "octave_mode": self.options["octave_mode"],
+                                                  "sheet_level": self.options["sheet_level"]})
         root = rng.choice(KEYS) if self.options["key"] == "Random" else self.options["key"]
         kind = self.options["scale"]
         scale = scale_notes(root, kind)
@@ -170,6 +199,9 @@ class ExerciseSession(Session):
     def submit(self, value) -> dict:
         correct, display = self.current.evaluate(value)
         details = {}
+        if self.current.kind == "staff":
+            results = [entered == expected for entered, expected in zip(display.split(), self.current.expected)]
+            details = {"note_results": results, "correct_notes": sum(results), "total_notes": len(results)}
         if self.current.kind == "positions":
             encode = lambda items: [{"string_number": p.string_number, "fret": p.fret}
                                     for p in sorted(items, key=lambda p: (p.string_number, p.fret))]

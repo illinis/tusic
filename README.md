@@ -6,7 +6,7 @@ scores stay on your computer. Includes guitar, violin, and Brazilian cavaquinho.
 ## Run the app
 
 **Windows:** open the downloaded `Tusic.exe`. If you have the local build,
-double-click `Start Tusic.bat` or `dist/v0.4.0/Tusic.exe`. The executable includes
+double-click `Start Tusic.bat` or `dist/v0.5.0/Tusic.exe`. The executable includes
 its dependencies; it is not stored in Git.
 
 **From source:** use Python 3.10+ with Tkinter and install the dependencies once.
@@ -33,6 +33,7 @@ click **Start match**. Check the feedback after each answer and continue with
 | Exercise | What it develops | How to practice |
 | --- | --- | --- |
 | **Fretboard notes** | Remember where notes are on an instrument. | Choose an instrument and fret/semitone range. Name the highlighted note using a button or the text box. Start with a small range and expand it. |
+| **Sheet reading** | Read written pitches on a staff. | Choose treble, bass, alto, or mixed clefs and 1–4 notes per excerpt. Progress from staff notes to ledger lines, accidentals, and key signatures. Type the notes left to right, adding octave numbers if enabled. |
 | **Intervals** | Recognize distances between notes. | Choose Identify, Build, or Mixed. Name the ascending interval or type the note above the given root. Begin with the Basic interval set. |
 | **Build scales** | Learn scale notes and spelling. | Choose a key and major, natural minor, or pentatonic scale. Type its notes in ascending order, separated by spaces. Repeating the final tonic is optional. |
 | **Scale degrees** | Connect notes to their role in a key. | Choose major or natural minor. Identify a note's degree (1–7), or type the note at a requested degree. |
@@ -46,6 +47,10 @@ Use `#` for sharps and `b` for flats. The fretboard note quiz accepts equivalent
 spellings. Every fretboard shows its open-string notes on the left for reference.
 Violin lines are semitone learning guides, not physical frets.
 
+Sheet reading uses quarter-note excerpts and grades pitches, not rhythm. One point
+requires the whole excerpt to be correct; feedback also shows each note's result.
+Use **Review selected excerpt** on the results screen to see the notation again.
+
 For singing, use headphones and a quiet room. The default goal is to stay within
 ±35 cents for 0.8 seconds (100 cents is one semitone), within a ten-second attempt.
 You can adjust the tolerance and hold duration. The microphone opens only when
@@ -57,7 +62,7 @@ Open **Reference → Fretboards** to see every note on guitar, violin, cavaquinh
 or a custom instrument. Choose sharp/flat labels, or enable **Highlight a scale**
 and select a key and scale. Blue marks the tonic; green marks the other scale notes.
 
-**Reference → Theory guide** explains notes, fretboards, intervals, scales,
+**Reference → Theory guide** explains notes, sheet reading, fretboards, intervals, scales,
 degrees, triads, ear training, and singing, with examples matching the exercises.
 You can consult it during a match without losing your question or answers.
 Switching away from Exercises stops audio; return and replay or start listening

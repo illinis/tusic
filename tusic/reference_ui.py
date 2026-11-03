@@ -122,9 +122,20 @@ class ReferenceTab(ttk.Frame):
         if not self.topics.selection():
             return
         title = self.topics.selection()[0]
+        if getattr(self, "staff_example", None) is not None:
+            self.staff_example.destroy()
+            self.staff_example = None
         self.text.configure(state="normal")
         self.text.delete("1.0", "end")
         self.text.insert("end", title + "\n", "heading")
         self.text.insert("end", TOPICS[title])
+        if title == "Reading sheet music":
+            from .staff import StaffNote, make_excerpt
+            from .staff_view import StaffCanvas
+            self.text.insert("end", "\n\nTreble-clef line notes (bottom to top):\n")
+            excerpt = make_excerpt("Treble", [StaffNote(value) for value in (30, 32, 34, 36, 38)])
+            self.staff_example = StaffCanvas(self.text, excerpt, width=400)
+            self.staff_example.reveal()
+            self.text.window_create("end", window=self.staff_example)
         self.text.configure(state="disabled")
         self.text.yview_moveto(0)

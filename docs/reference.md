@@ -10,7 +10,7 @@ network connection is needed to practice.
 ## Start practicing
 
 **Windows:** double-click `Tusic.exe` in the Windows download. In this project,
-the latest executable is in `dist/v0.4.0/Tusic.exe`; `Start Tusic.bat` also launches it.
+the latest executable is in `dist/v0.5.0/Tusic.exe`; `Start Tusic.bat` also launches it.
 The executable includes Python, Tkinter, NumPy, and PortAudio audio support.
 If an older version is already running, finish your match and close it before
 opening the updated app. Both versions use the same settings and score folder.
@@ -85,6 +85,45 @@ Positions are shuffled without repetition until every position in the chosen
 range has appeared. Longer matches start another shuffled round. Scores count
 the first valid answer to each question; invalid text does not use a question.
 
+## Sheet reading
+
+Choose **Exercises → Sheet reading**, a number of excerpts (1–500), and 1–4 notes
+per excerpt. Select Treble, Bass, Alto, or Mixed clefs. The four levels are:
+
+- **Staff notes:** natural notes on the five lines and four spaces.
+- **Ledger lines:** natural notes extending up to two ledger lines above or below.
+- **Accidentals:** sharps, flats, and natural cancellations, including signs that
+  carry to the same written note and octave within the excerpt.
+- **Key signatures:** notes in a fixed or random major key, up to six sharps/flats.
+  The signature applies to its letters in every octave.
+
+Type the notes left to right with spaces or commas. **Names only** uses `C F# Bb`;
+**Names and octaves** requires `C4 F#4 Bb4`. Match the notation's spelling: `Gb4`
+does not substitute for a written `F#4`. Octaves refer to written pitch, with no
+instrument transposition. Each excerpt starts with fresh accidental state.
+
+All displayed notes are quarter notes. This is pitch-reading practice; it does
+not grade rhythm, rests, sight-singing, or playing speed. The excerpt is a short
+measure fragment, without a specified time signature.
+
+One score point requires every note in the excerpt to be correct. Feedback
+reveals each written pitch and colors correct/incorrect notes green/red.
+Incomplete or invalid text does not consume a question. Skip reveals the notes
+and counts the excerpt as incorrect. **Review selected excerpt** on the results
+screen reopens its notation. Score JSON includes the clef, key signature, exact
+notes and printed accidentals, plus individual note results for submitted answers.
+
+See **Reference → Theory guide → Reading sheet music** for clef positions, ledger
+lines, accidental rules, and a labeled treble-staff example.
+
+Notation glyphs are bundled PNG renderings of
+[Bravura](https://github.com/steinbergmedia/bravura), distributed with its SIL Open
+Font License in `tusic/assets/notation/OFL.txt`. No font installation or network
+connection is required. To regenerate the assets, install Pillow as a development
+tool and run `python tools/render_notation_assets.py /path/to/Bravura.otf`.
+The app itself does not depend on Pillow. Glyph codes follow
+[SMuFL](https://smufl.formats.music/latest/tables/clefs.html).
+
 ## Theory, scales and ear training
 
 Each exercise has a question-count setting, immediate feedback, a review
@@ -153,7 +192,7 @@ including custom definitions. Sharps/Flats changes the chromatic labels. With
 the exercises. Blue indicates the tonic; green indicates other scale notes.
 Horizontal and vertical scrollbars keep longer or larger instruments readable.
 
-**Reference → Theory guide** contains eight offline topics: notes and pitch,
+**Reference → Theory guide** contains nine offline topics: reading sheet music, notes and pitch,
 reading fretboards, intervals, scales, scale degrees, triads and harmony,
 ear training, and singing in tune. Examples of intervals, scales, and chords
 are generated using the exercise engine's musical rules.
@@ -276,7 +315,7 @@ python -m pip install -r requirements-build.txt
 python tools/build.py
 ```
 
-The output is `dist/v0.4.0/Tusic.exe` on Windows and `dist/v0.4.0/Tusic` on Linux. PyInstaller
+The output is `dist/v0.5.0/Tusic.exe` on Windows and `dist/v0.5.0/Tusic` on Linux. PyInstaller
 builds for the operating system it runs on; the Windows build is not a Linux
 binary. Runtime dependencies are NumPy and sounddevice (using PortAudio), plus
 the standard library. PyInstaller is only a build dependency.
@@ -287,6 +326,8 @@ spelled theory rules, `practice.py` and `exercises.py` manage quizzes,
 `audio.py` handles synthesis/devices, `pitch.py` detects pitch, and `ui.py` /
 `learning_ui.py` contain the exercise screens. `reference.py` and `reference_ui.py`
 provide the offline handbook and fretboard explorer.
+`staff.py` handles written pitches and accidental state; `staff_view.py` draws
+the staff with packaged musical glyphs.
 
 Audio implementation references: [sounddevice API](https://python-sounddevice.readthedocs.io/en/latest/api/streams.html)
 and [YIN algorithm](https://labrosa.ee.columbia.edu/doc/yin.html).

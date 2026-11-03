@@ -56,7 +56,7 @@ class ExerciseTests(unittest.TestCase):
                 for _ in range(6):
                     question = session.current
                     value = question.expected
-                    if question.kind == "notes":
+                    if question.kind in ("notes", "staff"):
                         value = " ".join(value)
                     if question.kind == "chord":
                         value = (" ".join(value[0]), value[1])
