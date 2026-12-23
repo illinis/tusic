@@ -210,15 +210,16 @@ class LearningScreens:
             self.response_controls.append(self.check_button)
         elif question.kind == "staff":
             self.staff = StaffCanvas(content, question.context["notation"])
-            self.staff.grid(row=0, sticky="ew", pady=(0, 8))
+            self.staff.grid(row=0, columnspan=2, sticky="ew", pady=(0, 3))
             include_octaves = question.context["octave_mode"] == "Names and octaves"
             hint = ("Include octaves, e.g. C4 F#4 Bb4. Use the written spelling." if include_octaves else
                     "Enter names without octaves, e.g. C F# Bb. Use the written spelling.")
-            ttk.Label(content, text=hint + " All notes are quarter notes.", wraplength=730).grid(row=1, sticky="w", pady=(0, 6))
+            ttk.Label(content, text=hint + " All notes are quarter notes.", wraplength=730).grid(
+                row=1, columnspan=2, sticky="w", pady=(0, 3))
             self.answer_entry = ttk.Entry(content, textvariable=self.answer_var, width=55)
-            self.answer_entry.grid(row=2, sticky="w")
+            self.answer_entry.grid(row=2, column=0, sticky="ew", padx=(0, 8))
             self.check_button = ttk.Button(content, text="Check excerpt", command=self.submit_learning_answer)
-            self.check_button.grid(row=3, sticky="w", pady=8)
+            self.check_button.grid(row=2, column=1, sticky="e")
             self.response_controls.extend((self.answer_entry, self.check_button))
             self.answer_entry.focus_set()
         elif question.kind == "voice":

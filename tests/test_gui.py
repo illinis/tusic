@@ -89,7 +89,7 @@ class GuiTests(unittest.TestCase):
         self.assertIsNone(warning)
         self.assertEqual(settings.spelling, "flats")
         self.start("1")
-        self.assertEqual(self.app.saved_path.parent, self.base / "other scores")
+        self.assertTrue(self.app.saved_path.parent.samefile(self.base / "other scores"))
         self.assertEqual(self.app.answer_buttons[1]["text"], "Db")
 
     def test_new_instruments_render_score_and_save(self):
