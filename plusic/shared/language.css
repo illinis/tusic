@@ -1,0 +1,115 @@
+.language-switch:not([hidden]) {
+  display: inline-flex;
+  position: relative;
+  z-index: 3;
+  align-items: center;
+  flex: none;
+  color: var(--ink);
+  font: 1.25rem/1.2 "Island Pencil", "Segoe Print", sans-serif;
+  white-space: nowrap;
+}
+.language-switch button {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 44px;
+  padding: .35rem .6rem;
+  border: 0;
+  border-radius: 7px 11px 6px 9px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.language-switch .language-toggle {
+  background: #fff9e7;
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 #46342733;
+}
+.language-toggle::after {
+  content: "";
+  width: .42rem;
+  height: .42rem;
+  border: solid var(--red);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.language-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+.language-code { display: none; }
+#languages {
+  position: absolute;
+  right: 0;
+  top: calc(100% + .55rem);
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 6rem);
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  padding: .45rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px 13px 7px 11px / 10px 7px 14px 8px;
+  background: #faf4df var(--sheet);
+  box-shadow: 2px 4px 0 #46342729, 0 .3rem 1rem #28201917;
+}
+#languages button { width: 100%; }
+.language-switch button:lang(ja) { font: 1rem/1.4 "Yomogi", "Yu Gothic", sans-serif; }
+.language-switch button[aria-pressed="true"] { color: var(--red); }
+.language-switch button:hover, .language-switch button[aria-expanded="true"] { background: #f6e1b9; }
+.language-switch button:focus-visible { outline: 2px solid #8a4729; outline-offset: -2px; }
+
+/* Tiny cloth flags stay legible on devices without flag emoji. */
+.language-switch .flag {
+  flex: none;
+  position: relative;
+  width: 26px;
+  height: 17px;
+  border-radius: 3px 2px 3px 1px;
+  box-shadow: 0 0 0 1px #46342760;
+  transform: rotate(-3deg);
+}
+button[lang="en"] .flag {
+  background:
+    linear-gradient(transparent 39%, #c73d47 39% 61%, transparent 61%),
+    linear-gradient(90deg, transparent 42%, #c73d47 42% 58%, transparent 58%),
+    linear-gradient(transparent 30%, white 30% 70%, transparent 70%),
+    linear-gradient(90deg, transparent 36%, white 36% 64%, transparent 64%),
+    linear-gradient(to bottom right, transparent 43%, white 43% 48%, #c73d47 48% 53%, white 53% 57%, transparent 57%),
+    linear-gradient(to top right, transparent 43%, white 43% 48%, #c73d47 48% 53%, white 53% 57%, transparent 57%), #28467a;
+}
+button[lang="pt-BR"] .flag { background: #298755; }
+button[lang="pt-BR"] .flag::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%);
+  background: radial-gradient(circle, #264784 4px, #ffda50 4.5px);
+}
+button[lang="es-ES"] .flag { background: linear-gradient(#c53439 25%, #ffcd46 25% 75%, #c53439 75%); }
+button[lang="fr-FR"] .flag { background: linear-gradient(90deg, #28467a 33%, white 33% 67%, #d43d49 67%); }
+button[lang="ja-JP"] .flag { background: radial-gradient(circle, #c82d47 5px, white 5.5px); }
+body > .site-options {
+  position: fixed;
+  z-index: 2;
+  top: max(.5rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+}
+html.is-plio-open body > .site-options,
+html.is-plio-transitioning body > .site-options { display: none; }
+.masthead .byline { margin-left: auto; }
+@media (max-width: 760px) {
+  .language-name { display: none; }
+  .language-code { display: inline; }
+}
+@media (max-width: 600px) {
+  .masthead { flex-wrap: wrap; gap: .25rem .75rem; }
+  .masthead .byline { order: 1; width: 100%; }
+  .masthead .site-options { margin-left: auto; }
+  .topbar:has(.header-actions) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding-block: .25rem .5rem;
+  }
+  .topbar .site-options { grid-column: 3; grid-row: 1; }
+  .topbar .header-actions { grid-column: 2 / -1; grid-row: 2; }
+  .topbar .header-actions .top-file { display: none; }
+}

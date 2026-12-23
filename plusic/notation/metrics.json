@@ -1,0 +1,55 @@
+{
+  "staff_space": 14,
+  "font_sha256": "cdf0f893ee1fdb64b7f6713d71ee0dcfc349c0ac01429a8e451b01a9e79f5f3b",
+  "glyphs": {
+    "treble": {
+      "offset": [
+        -1,
+        -63
+      ],
+      "advance": 37.5
+    },
+    "bass": {
+      "offset": [
+        -2,
+        -16
+      ],
+      "advance": 38.25
+    },
+    "alto": {
+      "offset": [
+        -1,
+        -30
+      ],
+      "advance": 39.25
+    },
+    "flat": {
+      "offset": [
+        -1,
+        -26
+      ],
+      "advance": 12.75
+    },
+    "natural": {
+      "offset": [
+        -1,
+        -21
+      ],
+      "advance": 9.5
+    },
+    "sharp": {
+      "offset": [
+        -1,
+        -21
+      ],
+      "advance": 14.0
+    },
+    "notehead": {
+      "offset": [
+        -1,
+        -8
+      ],
+      "advance": 16.5
+    }
+  }
+}

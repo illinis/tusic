@@ -1,0 +1,68 @@
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --night-bg: #1b1a31;
+  --night-panel: #292741;
+  --night-raised: #373250;
+  --night-text: #fff2dc;
+  --night-muted: #d3c6dc;
+  --night-accent: #ffb58e;
+  --night-line: #615776;
+}
+::view-transition { pointer-events: none; }
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: .48s;
+  animation-timing-function: ease-in-out;
+}
+
+/* Match the canvas left behind as the wheel rolls away. */
+:root.destination { background-color: var(--paper); }
+@media (prefers-reduced-motion: no-preference) {
+  .destination body { animation: arrive .52s ease-out; }
+}
+@keyframes arrive { from { opacity: 0; } }
+
+.site-options {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 10px;
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 11px 7px 9px 6px;
+  background: #fff9e7;
+  color: var(--ink);
+  box-shadow: 2px 2px 0 #46342733;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.theme-toggle:hover { background: #f6e1b9; }
+.theme-toggle svg { width: 26px; height: 26px; }
+.theme-toggle:focus-visible { outline: 3px solid #85583b; outline-offset: 3px; }
+.theme-toggle[aria-pressed="false"] .day-icon,
+.theme-toggle[aria-pressed="true"] .moon-icon { display: none; }
+[data-theme="dark"] .theme-toggle,
+[data-theme="dark"] .language-switch .language-toggle,
+[data-theme="dark"] #languages {
+  color: var(--night-text);
+  background: var(--night-panel);
+  border-color: #ab97be;
+  box-shadow: 0 3px #120f25;
+}
+[data-theme="dark"] .theme-toggle { color: #ffdc90; }
+[data-theme="dark"] .theme-toggle:hover,
+[data-theme="dark"] .language-switch button:is(:hover, [aria-expanded="true"]) {
+  background: var(--night-raised);
+}
+[data-theme="dark"] #languages button[aria-pressed="true"] { color: var(--night-accent); }
+[data-theme="dark"] .language-switch button:focus-visible,
+[data-theme="dark"] .theme-toggle:focus-visible { outline-color: #ffda87; }
+@media (max-width: 650px) {
+  .site-options { gap: 8px; }
+}

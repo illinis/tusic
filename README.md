@@ -1,9 +1,24 @@
-# Tusic
+# Tusic and Plusic
 
-A simple music practice app for Windows and Linux. All exercises work offline;
-scores stay on your computer. Includes guitar, violin, and Brazilian cavaquinho.
+Tusic is a desktop music practice app for Windows and Linux. All exercises
+work offline, and scores stay on your computer. It includes guitar, violin,
+and Brazilian cavaquinho.
 
-## Run the app
+## Run Plusic in a browser
+
+[Open Plusic](https://illinis.com/plusic/) or run the browser version locally
+from the repository root with Python 3.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory plusic
+```
+
+Visit [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Plusic can open
+Tusic score and instrument files. Use **Export workspace** before closing
+the tab to keep your practice history. See the [Plusic guide](plusic/README.md)
+for sheet reading levels, file formats, and browser tests.
+
+## Run Tusic on the desktop
 
 **Windows:** open the downloaded `Tusic.exe`. If you have the local build,
 double-click `Start Tusic.bat` or `dist/v0.5.0/Tusic.exe`. The executable includes

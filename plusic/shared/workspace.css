@@ -1,0 +1,144 @@
+/* Plio and Plusic share the notebook chrome. Leave editors and notation in their own type. */
+body {
+  --ink: #3d3d37;
+  --rule-height: 14px;
+  --graphite: #68604ecc;
+  background: linear-gradient(#faf4df75, #faf4df75), var(--sheet) fixed, #faf4df;
+}
+.sidebar {
+  background: linear-gradient(155deg, #ffefd9d9, #f6d7dcde), var(--sheet);
+  border-right: 0;
+}
+.sidebar::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 10px;
+  background: var(--graphite);
+  -webkit-mask: var(--pencil-edge) center / 100% 100% no-repeat;
+  mask: var(--pencil-edge) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.sidebar .sidebar-rule, .markdown-preview hr {
+  height: 14px;
+  margin-block: 12px;
+  border: 0;
+  background: var(--graphite);
+  -webkit-mask: var(--pencil-rule) center / 100% 100% no-repeat;
+  mask: var(--pencil-rule) center / 100% 100% no-repeat;
+}
+.sidebar-rule:nth-of-type(odd) { transform: scale(-1); }
+.topbar { background: #fcf7e7ef; }
+.topbar, .section-navigation, .view-bar, .dialog-header, .about-heading, .note-details, .panel details {
+  border-bottom: 0;
+}
+.card-bottom, .dialog-footer, .about-actions, .task-notes { border-top: 0; }
+.card-bottom, .note-details, .panel details { --graphite: #71634e87; --rule-height: 9px; }
+.view-tab.active { border-bottom-color: transparent; }
+
+.page-heading h1, .project-title-row h1 {
+  color: var(--ink);
+  font: clamp(2.25rem, 4vw, 3rem)/1.1 var(--hand);
+  letter-spacing: normal;
+}
+.page-heading h1 { margin-bottom: 1.2rem; }
+.panel h2, .dialog-header h2, .about-heading h2, .about-host .about-project-name {
+  font: 1.85rem/1.15 var(--hand);
+  letter-spacing: normal;
+}
+.panel h3, .column-header h2, .panel summary, .note-details summary, .welcome h2 {
+  font: 1.3rem/1.15 var(--hand);
+  letter-spacing: normal;
+}
+.sidebar .brand span, .sidebar .workspace-label, .sidebar p.nav-label, .eyebrow {
+  font: 1rem/1.2 var(--hand);
+  color: var(--red);
+  letter-spacing: .045em;
+}
+.sidebar .brand span { font-size: .87rem; letter-spacing: .015em; white-space: normal; text-align: center; }
+.sidebar .nav-item, .sidebar .main-nav .nav-item, .sidebar .sidebar-bottom .nav-item,
+.workspace-button strong, .button, .view-tab, .section-tab, .exercise-option span {
+  font: 1.2rem/1.15 var(--hand);
+}
+.sidebar .nav-item { padding-block: 9px; }
+.welcome .button, .calendar-controls .button, .dialog-footer .button, .section-controls .button,
+.note-attachment .button, .note-footer .button, .about-actions .button, .checklist-add .button {
+  font-size: 1.1rem;
+}
+.sidebar .nav-item.active, .sidebar .nav-item[aria-current="page"] {
+  border-radius: 5px 11px 6px 8px / 8px 5px 10px 5px;
+  box-shadow: 1px 2px 0 #9c615a47;
+  color: #4e3038;
+}
+.sidebar .workspace-button, .button, .section-tab, .exercise-option span {
+  border-radius: 9px 6px 11px 5px / 6px 11px 5px 9px;
+}
+.button.primary, .button.secondary, .exercise-option input:checked + span {
+  box-shadow: 1px 2px 0 #6f563a40;
+}
+.button.primary:not(.danger) { background-color: var(--red); border-color: #673e30; }
+.button.primary:not(.danger):hover { background-color: #773825; }
+.panel, .stat, .board-column, .about-host, .notes-host {
+  border-radius: 14px 9px 12px 8px / 8px 13px 9px 14px;
+  border-color: #b9a991;
+  box-shadow: 2px 3px 0 #5f51321c;
+}
+.panel, .stat, .about-host { background-color: #fffdf5; }
+.workspace-file-status:not(.dirty):not(.export-needed) { background-color: #fffaf0; color: #665344; }
+@media (max-width: 760px) {
+  .button, .section-controls .button, .dialog-footer .button, .view-tab { font-size: 1.08rem; }
+  .welcome .button { max-width: 100%; height: auto; white-space: normal; }
+}
+@media (max-width: 360px) {
+  .stat-top .stat-icon { display: none; }
+}
+
+:root[data-theme="dark"] body {
+  --ink: var(--night-text);
+  --graphite: var(--night-line);
+  color: var(--ink);
+  background: var(--night-bg);
+}
+[data-theme="dark"] .sidebar {
+  background: linear-gradient(155deg, #2b2745, #402c42);
+  color: var(--ink);
+}
+[data-theme="dark"] .sidebar .brand img { filter: drop-shadow(0 0 1px #fff0cd); }
+[data-theme="dark"] .sidebar .nav-item { color: var(--night-muted); }
+[data-theme="dark"] .sidebar .nav-item:hover { color: var(--ink); background: #ffffff12; }
+[data-theme="dark"] .sidebar .nav-item:is(.active, [aria-current="page"]) {
+  color: var(--night-text);
+  background: #654061;
+  box-shadow: inset 3px 0 #efa8bf;
+}
+[data-theme="dark"] :is(.nav-count, #nav-count) { background: #49344f; color: #ffcee0; }
+[data-theme="dark"] .topbar { background: var(--night-panel); }
+[data-theme="dark"] .topbar :is(.breadcrumb, .breadcrumb > svg, .save-status, .header-actions) { color: var(--night-muted); }
+[data-theme="dark"] .breadcrumb strong { color: var(--night-text); }
+[data-theme="dark"] .workspace-file-status:not(.dirty):not(.export-needed) {
+  background: var(--night-panel);
+  color: var(--night-muted);
+  border-color: var(--night-line);
+}
+[data-theme="dark"] .workspace-file-status:is(.dirty, .export-needed) {
+  background: #503743;
+  color: #ffdcaa;
+  border-color: #a96861;
+}
+[data-theme="dark"] .button.primary:not(.danger) {
+  color: #321d2b;
+  background: var(--night-accent);
+  border-color: #ffd3ad;
+}
+[data-theme="dark"] .button.primary:not(.danger):hover { background: #ffd3ad; }
+[data-theme="dark"] .button.secondary {
+  background: var(--night-raised);
+  color: var(--ink);
+  border-color: #9485af;
+}
+[data-theme="dark"] :is(.button.text-button, .icon-button) { color: var(--night-muted); }
+[data-theme="dark"] :is(.button.secondary, .button.text-button, .icon-button):hover:not(:disabled) {
+  color: var(--night-text);
+  background: #524969;
+}
+[data-theme="dark"] .icon-button.danger:hover { background: #612d47; color: #ffbac4; }

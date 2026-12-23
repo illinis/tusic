@@ -2,6 +2,18 @@ name: Tests
 on: [push, pull_request]
 
 jobs:
+  plusic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install DOM test dependency
+        run: npm install --prefix plusic --no-save --no-package-lock --ignore-scripts jsdom@26.1.0
+      - name: Test Plusic
+        run: node --test plusic/tests/core.test.mjs plusic/tests/ui.test.mjs
+
   test:
     strategy:
       matrix:
