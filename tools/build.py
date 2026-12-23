@@ -16,4 +16,4 @@ if __name__ == "__main__":
                     "--onefile", "--windowed", "--name", "Tusic", "--collect-data", "tusic",
                     "--additional-hooks-dir", str(root / "tools" / "hooks"),
                     "--distpath", str(destination),
-                    "main.py"], cwd=root, check=True)
+                    "tusic/__main__.py"], cwd=root, check=True)

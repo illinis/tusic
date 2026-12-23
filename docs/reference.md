@@ -1,16 +1,17 @@
-# Tusic technical reference
+# Tusic desktop reference
 
-For a short introduction to every exercise, see the [practice guide](../README.md).
-Run the commands below from the project root.
+The [browser app](../README.md) is the default. `Start Tusic.bat`, `sh start-tusic.sh`
+and `python main.py` open it in your browser.
 
-A simple, offline music practice app for Windows and Linux. It uses Python and
-Tkinter, with ordinary controls and a drawn fretboard. No account, server, or
-network connection is needed to practice.
+This guide covers the offline desktop version for Windows and Linux. It uses
+Python and Tkinter, with ordinary controls and a drawn fretboard. No account,
+server, or network connection is needed to practice. Run the commands below
+from the project root.
 
 ## Start practicing
 
 **Windows:** double-click `Tusic.exe` in the Windows download. In this project,
-the latest executable is in `dist/v0.5.0/Tusic.exe`; `Start Tusic.bat` also launches it.
+the desktop executable is in `dist/v0.5.0/Tusic.exe` after a local build.
 The executable includes Python, Tkinter, NumPy, and PortAudio audio support.
 If an older version is already running, finish your match and close it before
 opening the updated app. Both versions use the same settings and score folder.
@@ -26,7 +27,7 @@ python3 -m venv .venv
 python -m pip install -r requirements.txt
 
 # Start the app:
-sh start-tusic.sh
+python3 -m tusic
 ```
 
 On Fedora, install `python3-tkinter` and `portaudio` alongside Python. Once the
@@ -34,8 +35,8 @@ dependencies are installed, no network connection is used. The same source
 runs on both operating systems:
 
 ```sh
-python main.py
-# or: python3 main.py
+python -m tusic
+# or: python3 -m tusic
 ```
 
 Running from source on Windows requires Python 3.10+ with its Tcl/Tk option
@@ -303,7 +304,7 @@ have not been run in this workspace.
 Use isolated directories during manual development:
 
 ```sh
-python main.py --config-dir .test-data/config --data-dir .test-data/scores
+python -m tusic --config-dir .test-data/config --data-dir .test-data/scores
 ```
 
 To create your own executable, build on the target operating system:

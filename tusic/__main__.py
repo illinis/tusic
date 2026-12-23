@@ -1,3 +1,3 @@
-from .app import main
+from tusic.app import main
 
 main()
